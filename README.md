@@ -44,6 +44,28 @@ apio build
 
 This replaces iCEcube2's "Run All" (synthesis, place & route, bitstream) and writes `_build/default/hardware.bin`.
 
+## Uploading to the board
+
+**Use a data-capable mini-USB cable.** The cable that shipped with our board was charge-only:
+the board's LEDs lit up, but neither macOS nor Linux ever saw a USB device. Swapping the cable fixed it.
+
+On first connection macOS shows an "Allow accessory to connect?" prompt — click **Allow**. Then check:
+
+```bash
+apio devices scan-usb   # expect 0403:6010  FTDI  Dual RS232-HS  FT2232H
+```
+
+Upload (this replaces Lattice Programmer and overwrites whatever is in the board's flash, including the factory demo):
+
+```bash
+cd project1-switches-leds
+apio upload
+```
+
+A successful run ends with `VERIFY OK` and `cdone: high`. A `flash ID: 0xFF 0xFF 0xFF 0xFF` line
+above it is harmless. The design is stored in flash, so it survives unplugging.
+For Project 1, holding each push button lights the LED above it.
+
 ## Raspberry Pi (64-bit) differences
 
 Verified on: Raspberry Pi running Debian 13 (trixie), aarch64.
